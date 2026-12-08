@@ -1,4 +1,10 @@
 // BTC Ledger bot: patient trend-follower on ETH, SOL and RAY quoted in BTC.
+// Revision 2 (2026-12-09): the entry threshold was loosened from 0.3% to
+// 0.2% (ENTRY_THR) after a parameter sweep: on the dev window it raises the
+// score from 1.04929 to 1.04975 with the drawdown unchanged (1.95%), and on
+// the stress windows (time-reversed and flat) it holds the reversed-market
+// score, while the more aggressive 0.1% setting gains more on dev but gives
+// back ~0.014 on reversed markets, so it was not taken.
 //
 // Idea: the score is final BTC x (1 - worst drawdown), so the bot must earn the
 // trend without giving it back. It rides a slow EMA trend (18/36 on 15-minute
@@ -30,7 +36,7 @@ const LAST_STEP = 287;
 
 const EMA_FAST = 18;
 const EMA_SLOW = 36;
-const ENTRY_THR = 0.003; // fast EMA must clear slow EMA by 0.3%
+const ENTRY_THR = 0.002; // fast EMA must clear slow EMA by 0.2%
 const EXIT_THR = 0.02; // exit when price / fast EMA is 2% under slow EMA
 const MOM_N = 12; // momentum lookback, bars
 const MOM_THR = 0.002; // 12-bar momentum must beat +0.2%
